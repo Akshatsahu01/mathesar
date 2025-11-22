@@ -69,8 +69,11 @@
     return dropdownAccompanyingElements.add(modal);
   }
 
-  async function launchRecordSelector() {
+  async function launchRecordSelector(event?: MouseEvent) {
     if (disabled) {
+      return;
+    }
+    if (event?.shiftKey) {
       return;
     }
     dispatch('recordSelectorOpen');
@@ -119,10 +122,13 @@
     }
   }
 
-  async function toggleRecordSelector() {
+  async function toggleRecordSelector(event?: MouseEvent) {
     // I added `tick` because I was observing a race condition when opening a
     // nested record selector. It would open correctly about 80% of the time.
     // But 20% of the time it would not open because it would cancel.
+    if (event?.shiftKey) {
+      return;
+    }
     await tick();
 
     if (recordSelectionOrchestrator.isOpen()) {

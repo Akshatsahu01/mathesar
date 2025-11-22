@@ -39,6 +39,7 @@
   async function launchRecordSelector(event?: MouseEvent) {
     if (!recordSelector) return;
     if (disabled) return;
+    if (event?.shiftKey) return;
     event?.stopPropagation();
     try {
       const result = await recordSelector.acquireUserInput({
@@ -91,7 +92,8 @@
     dispatch('activate');
   }
 
-  function handleClick() {
+  function handleClick(e: MouseEvent) {
+    if (e.shiftKey) return;
     if (wasActiveBeforeClick) {
       void launchRecordSelector();
     }
